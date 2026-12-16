@@ -1,0 +1,6 @@
+ezdxf
+shapely
+cairosvg
+pymupdf
+pillow
+playwright

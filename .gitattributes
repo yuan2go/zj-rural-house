@@ -1,0 +1,7 @@
+* text=auto eol=lf
+spec.json -text
+releases/** -text
+*.png binary
+*.jpg binary
+*.pdf binary
+*.dxf -text

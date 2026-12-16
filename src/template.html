@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><title>浙宅 BUILD_ID</title>
+<style>body{margin:0;background:#193347;color:white;font:16px sans-serif}header{padding:14px}select,button{padding:6px}svg{width:100%;height:89vh;cursor:crosshair} .off .DIM,.off .NOTE,.off .ROOM,.dry .MEP{display:none}output{color:#ffcf82}</style>
+<header>浙宅 BUILD_ID　<select id="sel"></select>　<label><input checked type=checkbox onchange="document.body.classList.toggle('off')">标注</label>　<label><input checked type=checkbox onchange="document.body.classList.toggle('dry')">水电</label>　<button onclick="show()">复位</button>　滚轮缩放 · 点两次测距　<output id="val"></output></header><main></main>
+<script>
+const views=VIEWS,names=NAMES,sel=document.querySelector('select'),val=document.querySelector('output')
+names.forEach(n=>sel.add(new Option(n)));sel.onchange=show
+function show(){
+ document.querySelector('main').innerHTML=views[sel.selectedIndex];val.value=''
+ let s=document.querySelector('svg'),a,l
+ const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse())
+ s.onwheel=e=>{e.preventDefault();let p=point(e),b=s.viewBox.baseVal,k=e.deltaY>0?1.2:1/1.2;s.setAttribute('viewBox',[p.x+(b.x-p.x)*k,p.y+(b.y-p.y)*k,b.width*k,b.height*k].join(' '))}
+ function move(e){if(!a)return;let p=point(e);l.setAttribute('x2',p.x);l.setAttribute('y2',p.y);val.value=Math.hypot(p.x-a.x,p.y-a.y).toFixed(1)+' mm'}
+ s.onpointermove=move;s.onclick=e=>{if(a){move(e);a=null;return}l?.remove();a=point(e);l=document.createElementNS(s.namespaceURI,'line');s.append(l);for(let [k,v] of Object.entries({x1:a.x,y1:a.y,stroke:'red','stroke-width':35,'stroke-linecap':'round'}))l.setAttribute(k,v);move(e)}
+}show()
+</script>

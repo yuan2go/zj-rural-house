@@ -1,0 +1,302 @@
+{
+ "sha256": "8bea632589e88c9dcf4f66cbfe775a468a114c8a5c54ecbe303bbbae6264a8b7",
+ "groups": {
+  "floor0.floor": "f9b179cf336427212303e3602239c7e7edf68f0a8b10f5e88536648ff4b5e8b5",
+  "floor0.wall": "107644a7a47e32de3d0d63d1aa5aa4f0d6fcaa3139baa1c80a09078515fb3974",
+  "floor0.glass": "88caa25626b7fdabdebb2336f49b05abca5de41095357f761559ac1aa10a5d30",
+  "floor0.metal": "94511f728a2524dd5ac56982eb8862085e1bff8387550bcaf0a0a04babb1323b",
+  "floor0.wood": "bd8835556dfb13b61c4edb90b128edd4b26bc54a61f27935be79496696bb1491",
+  "floor0.iron": "9b4f52ada8423c36331b7cc24096f385b447dc8c41a7a1cd04b435103f80f02b",
+  "floor0.cedar": "04b3eeb6749cd3746f8e8b107197a84d1fe95447a6387f0f9b3a7343e9689b81",
+  "floor0.rock": "74b2047ce4901785baeff9c0ed7dae94e5c2d52727332957c8defbcda8358557",
+  "detail.stone": "eaf0262ec725324d039d27f744b2b723d8ae579513f18586b11ad106d413ebdf",
+  "detail.sand": "6ff367aeb532d0299911b7710a7b7c52f71e7eed15c71bb4bc66e0207dc02a87",
+  "detail.rock": "12ded49aad13efe1d248b3d27dedb473c5957be2689f4f55e57c85c53eddf7ce",
+  "floor0.tile": "bf96fdf1718a8eac0d191063d98d27c66d0849632ec14c2f00d54c2d71f4b7d5",
+  "floor1.floor": "900a9c5fb16995c570a3f518b3ed76385e5062690d93448504c8fd0cb99b3119",
+  "floor1.wall": "f4bb8cd998cee84c3fbcd3b7c335ec1cdecd446296f06990c53b35e90b326158",
+  "floor1.glass": "ad87f3fc674775fe5d518adf316c35d90eeb65460fa536a9f9f05e4e363c0596",
+  "floor1.metal": "8f6c2191c188d534afbe7e0b3d952aa53cfce3f839637263f2bb662ecaaf2065",
+  "floor1.wood": "098d326f52880920612d0fa0926174ae540e44adb4939aa1d51123de447afeff",
+  "floor1.iron": "0099beb6e1e2e7ad84f5d452e92616676537a9b2abd247e46f565c7b73b7761a",
+  "floor1.cedar": "410f1bc8c00d563beb9f224f4ceca1a554a210bc74d00b35fb82b375c24e2e52",
+  "floor2.floor": "b770326a926c74a8ea98ab61f697b1657d96b7fa26cc03d7e7dfe7808f070165",
+  "floor2.wall": "7f75cf87fad89a7ee354bbfe430972bb89c8fbdf1018c90a5f8116d6768532dc",
+  "floor2.glass": "8042c3e02f49c3b9bb053682873e9ad55feeddcf549fadf8995412f048b009f0",
+  "floor2.metal": "20963a5d647a3dca72d500b882a8e1dc1094ec0138a3de2946b98e4bbf575e25",
+  "floor2.wood": "19f320fbbd8bb3926086fc153b16bed15b1b701ef46bb53be79bec05f800ce71",
+  "floor2.linen": "945b89dc0ee77ba8dc0962d9cdd3346ce68c82e9c88d0ea371885055bf14291b",
+  "floor2.frost": "e47c46eda0c83c16006c6409b0ff2f214e46bcb8f63e97c71271cc50ca96e9db",
+  "floor2.iron": "fc4a084972f508b1a191db0f7ca3ecade37fea4c8915fd87f32024a42975d3a8",
+  "floor2.cedar": "d31b3df393d6abe962874d42efa72d7afb15f3ddeca536e3fb35a598b652384c",
+  "floor3.floor": "f289cb85e183cfd5371ef2758bf82ee1c7b61aea0de7965b84baa55a87c364c5",
+  "floor3.wall": "8e14d7ed02b853313793c39f21043b84cda97ccc13ade536087f500c919e9add",
+  "floor3.glass": "ab1fe4f00136e7b1d86b44de689b1741aa34ea89f47f5bc454d1d68ad922b5c3",
+  "floor3.metal": "4909a111eecd088125bcd5546c6841d159634b442837f0000b945bc21739da47",
+  "floor3.wood": "6461a1041663d0061fabb3bd434751ab3466d02aef15d4b7d676bc8987f5755a",
+  "floor3.linen": "cede195d884339df44ddd1272584dc1ef207128dfbd0ad2236efe8cebcf37cc4",
+  "floor3.iron": "c9ef21c9d471561590f75afad5e93a8a6adba1619222a8e826b7e41295fe9e5d",
+  "floor3.cedar": "785289ca9db79b188ffb4761ffb8858bc92c0176812f6ad83bb8d49c392e07c5",
+  "floor4.floor": "04af677ef8e2a118962ea521471127124be82934a1507f22fdb5e7bc459c060d",
+  "floor4.wall": "2a9138e937109066966a9dfed92a44c7e04234e833dc386a54cd4f4041718d8a",
+  "floor4.glass": "f975522a3bbeeb28a4f9f961581d7adb3946a95606a853fa2bdfd4383930599c",
+  "floor4.metal": "b0768c2b0096d06fdae6870d88b63c2f718fe298a43bb2933c2c170b16146e78",
+  "floor4.wood": "41836dae7fba0ca3265be8c9771302e3e11e5e1d528533805435c2452e3fc933",
+  "floor4.linen": "7f2f13d2ff977a5f69b4d176dc0b60493b5872229fbde73b48e8e268bf9f3ec8",
+  "floor4.iron": "d03bb29fe88571bb9b04ff54c8b5e6c1340e5fb7ee50d4d8159bb1cc0133e46c",
+  "floor4.cedar": "96821cd9b8b7a59224f1bc543c0de029134fc1168a8378f441cf4a652f2dbc4e",
+  "roof.wall": "831afc34bf56525fc8ad373ed61d81c101e3d542fa1befcd9ef8c8752948b893",
+  "roof.tile": "37fcbac767054641d09aa20eb21a1913247588abbfb6be15a21e27f2c64a479c",
+  "detail.seam": "d0216a3267c8ed49aef95b772c7efca5aa075383ae79294121bc480aba808bd4",
+  "detail.tile": "685d61084a6bdef091f943b27bba0f5bf2c92c1edf85a44bae4e73ed6c3f5aab",
+  "roof.wood": "de15363315b61a649a412d638dc287b9da43211be8f1463f656b6dac05109719",
+  "roof.cedar": "de995f694128393e89c0cd8beecd424a233457e69534b0307dc9043f90beb4fb",
+  "roof.glass": "23bd2f40b66d220fb9753cdd501f989dfe9a7b7730a5034aa7731d5a9f5308b0",
+  "roof.metal": "1bde9222e609324febc26f6d105889cf6bcd1ebe7f52120d19e33ab13ade58bd",
+  "roof.steel": "adef46da99da41f01ebb9c0cf80a2cb39aac6a7cd85524360e6f969c89f53d21",
+  "flue.steel": "0c9cde3a4222e21e2b17726d541b2489e9cbbc845fdcbc6c65d7f9673936e6c2",
+  "flue.iron": "44261759a005143dc3e301d7d2e2d96e328a9436140acf22cc8e11e8540c5f91",
+  "flue.metal": "fceee9211bce4267202bd0f71a9381cbfcc5ec36f3eb62ff44b212c34bc4c5fe",
+  "site.rock": "32d797fd55d06192a7d90ce49ebb9c4a484fc295af5d911d3158e1e1b618cb67",
+  "site.hill": "c27474643889d8e436fcd0ba5ab0c51d03a8a96a43afa87ee2692bc29ee19c8e",
+  "site.road": "6e96144480914e4021d5378790495c4c26eab7217367e66955e22b23f7d409bc",
+  "site.steel": "1c62cc8fcfd4c1a1042f99b4a19091892e65112a998530c517a5173df1313ab4",
+  "site.iron": "5a54ffc7d5641ce9fffb2fb21a133a17996256e8bc3858875c584448b46d1495",
+  "site.stone": "5bb1ee009a9c909690229b60337e90a15a4eb1628fccbefedbc90fc8f0dcbfed",
+  "site.glass": "a66d3f2704f26dbeaf407f8e7fca54193cd912201bcd5e2bd5ca2d8942f0060f",
+  "site.metal": "a2765b425b718f8ef345b8aae3b3ff923b6f14710d02664a3be651d1db43d8c6",
+  "detail.road": "a3a69da077e416f3eed30e06150151d8cce616491901ee4378470e167e6c56be",
+  "detail.floor": "7447e4ebd3052b6881454496ea6a7867b26a983a4189716af11e1786804ec829",
+  "trim.wood": "e4bd0a932b239581497afbb1f92a1a6055b24eb55ef2b1be58f21a4287d39f00",
+  "trim.metal": "5a5db0e41ec98e120eddd8a18daa287ed8c4005fda8ec5ddc9835a066cd90616",
+  "trim.sand": "6673c41cd2ab8c544decdbfe080e686721b04135a791109dc0736c8da335e1b0",
+  "trim.glass": "746f604004cc3a677facef6ac699892a6a5c7066fc22dacd9bc1b436612e4bd1",
+  "trim.cedar": "d304c2646d8b10b5b1a465b461f68010ff9e725339bb82e8dca52dbdd08d952c",
+  "trim.linen": "a3f26129796e6e09a86ad668b46ff8bf0614382720487ddfc3c518ad190a4a68",
+  "trim.light": "1a39a662c2d343c2ebd51f9274a95eda0ad17ab58a602f8d57ea72e3300ee7d4",
+  "interior.white": "5b4ab4e62d4c2d1fc6c72dd59e988b08dc13f4155141a52d0cdfaea27ed1bb2f",
+  "interior.stone": "2b3dc90292d817d4f3964e736a9ba9d2b0017a1793ab3a7afbf75552b3ff80e0",
+  "interior.steel": "8fad143e8ed0174f74d121ad53563e57e9b03e87a00569e3c42fa2c75b144de3",
+  "interior.cedar": "5cf91f26b79e8b969b544378fe4bfe630c5f4a2763741a3880ebe23b37455d60",
+  "interior.tan": "838417c95c17504f57da6945bb6c8cb688e8f0a53c8a5f869b3a707752876b7d",
+  "interior.linen": "37823d1f69827b7ee81f3cd5c8c3cf01774e25cd30259995536319a9f63a72a4",
+  "interior.iron": "4ae0cee6db0a25e8c8ce62600730a14f8b7f6342b4e18637bc46017e3c2c1f7f",
+  "interior.wood": "076dd593bd2d06a9cb9374bf347a694abfdd5a449303b574dde05eb95644af8d",
+  "interior.rock": "4a8b163a40e43d119e2959b989707b29ca98f2a6ae827c705f0757d2fe49651a",
+  "interior.dark": "103aa853f8fe57a72b409380768d55c5d1344668a71c65bd1e118c041bc52486",
+  "interior.metal": "5e68c24a704cdc6875d927aad85c9da03329d9fa762baabbc8b1d1ff85aa4b2e",
+  "interior.light": "0f34b22f66808bf0f0c047a056369a7532238bafbc121f55423d96edaa89be55",
+  "interior.blue": "13c62eac31c1de793cd3bcea4cebcbfd000224ae41dccb40aa2e554742067bad",
+  "greenery.pot": "f79d7ffcdaf16037cca6e8cd9ce21a5756eadb590fa1b150f519b796eb82dd07",
+  "site.grass": "bdb836b53d40d32a704dd6e64f4d4262f8402ff24e25a8f3712b434bbbc90643",
+  "garden.grass": "9aeca9a074065b1d3ab503fdbda82318af9db28e20e7bc956da062c3469493d9",
+  "garden.road": "67e84a5b4979b29ba6c1c6e293d48de49542ba823b5d87654cd58238afb3e2b4",
+  "garden.path": "43912092f27d7f3fbd6c62fc1f63537dd3309943132dedf0e2289064095153be",
+  "garden.stone": "8e46279e0efcec69eb3b50d24b81fc6e0d250b1f5d28cd36028b3ca87f893754",
+  "garden.wood": "3a790b86d8bfe19025ab10898175c9f95e1c6533a1ec7503b72d087c2b6846c0",
+  "garden.cedar": "be23849758cb426037107f3f86253f256aecafb18077d61fe5a43837c127575a",
+  "garden.soil": "b14d67a2e846dabb9e4528444da000c3ba1698daf7826a1c0cdb7ac8347662a9",
+  "gardenPlants.bamboo": "009588c24edb188592592999a92ef6c61ac54b57e0590b742c7c47ecbb452ac4",
+  "gardenPlants.fruit": "3cb7e1c227c2a80d37be8d815d4e57348876098cde105b81b09347fb3c41ce6e",
+  "garden.bamboo": "d2611e24357c5303bf127f586699ef646204a38acff5a6d4efc26c5f0e1f33ad"
+ },
+ "openings": 57,
+ "device": "CPU",
+ "shots": [
+  [
+   "01_Hero_SSE",
+   [
+    18.7,
+    -25.9,
+    5.1
+   ],
+   [
+    7.6,
+    3.4,
+    5.1
+   ],
+   32,
+   0.065,
+   -0.48
+  ],
+  [
+   "02_Front_South",
+   [
+    6,
+    -28,
+    6.5
+   ],
+   [
+    6,
+    0,
+    6.5
+   ],
+   31,
+   0.033,
+   -0.48
+  ],
+  [
+   "03_Rear_NE_Bridge",
+   [
+    13,
+    23,
+    15.4
+   ],
+   [
+    6.2,
+    9.5,
+    8.0
+   ],
+   16,
+   0,
+   0.05
+  ],
+  [
+   "04_Courtyard_Garden",
+   [
+    10.35,
+    2.06,
+    1.24
+   ],
+   [
+    15,
+    2.16,
+    1.24
+   ],
+   18,
+   -0.046,
+   0
+  ],
+  [
+   "05_Aerial_SE",
+   [
+    26,
+    -17,
+    25.6
+   ],
+   [
+    9,
+    4.5,
+    6.9
+   ],
+   24,
+   0,
+   -0.45
+  ],
+  [
+   "06_Interior_Loft",
+   [
+    7.49,
+    4.56,
+    1.43
+   ],
+   [
+    5.0,
+    1.37,
+    2.45
+   ],
+   12,
+   0,
+   0.55
+  ],
+  [
+   "07_West_Facade",
+   [
+    -12.4,
+    4.5,
+    6.7
+   ],
+   [
+    0,
+    4.5,
+    6.7
+   ],
+   14,
+   0.039,
+   -0.32
+  ],
+  [
+   "08_Kitchen_Interior",
+   [
+    9.61,
+    5.27,
+    4.06
+   ],
+   [
+    9.86,
+    8.91,
+    3.45
+   ],
+   13,
+   0,
+   0.65
+  ],
+  [
+   "09_North_Flue_Detail",
+   [
+    9.86,
+    14.5,
+    4.68
+   ],
+   [
+    8.28,
+    10,
+    4.54
+   ],
+   24,
+   0,
+   0.42
+  ],
+  [
+   "01_Hero_SSE_NoGarden",
+   [
+    18.7,
+    -25.9,
+    5.1
+   ],
+   [
+    7.6,
+    3.4,
+    5.1
+   ],
+   32,
+   0.065,
+   -0.48
+  ]
+ ],
+ "samples": 192,
+ "threshold": 0.014999999664723873,
+ "seconds": {
+  "01_Hero_SSE": 867.07,
+  "02_Front_South": 1194.12,
+  "03_Rear_NE_Bridge": 1090.9,
+  "04_Courtyard_Garden": 862.9,
+  "05_Aerial_SE": 823.06,
+  "06_Interior_Loft": 4122.09,
+  "07_West_Facade": 3142.05,
+  "08_Kitchen_Interior": 2236.25,
+  "09_North_Flue_Detail": 1780.42,
+  "01_Hero_SSE_NoGarden": 704.24
+ },
+ "elapsed_seconds": 11690.0,
+ "hashes": {
+  "01_Hero_SSE.jpg": "67b4edf3fa7d1ee396885d3a1f3fb4b2a50b63bb84b919b4b8ef8ba865072c17",
+  "02_Front_South.jpg": "1f1c1dca82889131a0eddeedcea590e98ae957c23f4992b1c8018a56773a37fc",
+  "03_Rear_NE_Bridge.jpg": "c8a09807d331704b8d2e2ebcae0b6fda4c78d3f1c96803c5bfe47043bad81bcf",
+  "04_Courtyard_Garden.jpg": "1813c3e98bfbac69a844d295c44b667d0cd49f5e0bc51316ac62582be909cfdd",
+  "05_Aerial_SE.jpg": "48dcf94d51158a04fd090fc164ad7c11fa1fd7e5c8c579c8f819795e7020198b",
+  "06_Interior_Loft.jpg": "173244098efb9a0c34301dd3736143ebf0cab73f3c46e97e0a957ed0f85adfdf",
+  "07_West_Facade.jpg": "f573167f0a71102fe6f7b2976ae051e8e9fe466ce85a7ad2b57cb1636b83f250",
+  "08_Kitchen_Interior.jpg": "227a202817a6779de9a3be23c40e970692a5d68014f00c3ba5b04b78229a4df0",
+  "09_North_Flue_Detail.jpg": "b9ce207429e58da3372b808247a6346bdb4334725c6c94f7b285a38b8eaafba4",
+  "01_Hero_SSE_NoGarden.jpg": "32b3c0bae28a945c1a66a4eef1ec603ba5cc19a58d9e4cf8b3053370f01d2258"
+ },
+ "landscape_seconds": {
+  "01_Hero_SSE": 363.91,
+  "02_Front_South": 493.06,
+  "04_Courtyard_Garden": 27.02,
+  "05_Aerial_SE": 540.54,
+  "07_West_Facade": 304.55
+ },
+ "kitchen_ceiling_seconds": 1492.1379570960999
+}

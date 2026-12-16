@@ -1,0 +1,3 @@
+-r requirements.txt
+numpy
+oidn==0.2.1

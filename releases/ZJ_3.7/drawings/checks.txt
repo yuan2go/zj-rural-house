@@ -1,0 +1,25 @@
+566 passed, 0 failed
+566 passed, 0 failed
+0 []
+1 []
+2 []
+3 []
+4 []
+5 []
+6 []
+7 []
+8 []
+9 []
+detected 坐便2前净深540
+detected 独卫关门
+detected 梯段投影
+detected 框内净开1250
+detected 烟囱与卧室窗
+detected 主卫内开
+detected 西窗坐标
+detected 东侧禁排
+detected 平台窗
+detected 2F 通路
+detected 桥上保守净空
+23 passes
+Offline spec, garden toggle, 57 openings and 7 cameras OK

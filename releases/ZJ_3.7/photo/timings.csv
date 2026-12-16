@@ -1,0 +1,11 @@
+name,seconds,width,height,max_samples,adaptive_threshold
+01_Hero_SSE.jpg,867.07,2560,1440,192,0.015
+02_Front_South.jpg,1194.12,2560,1440,192,0.015
+03_Rear_NE_Bridge.jpg,1090.90,2560,1440,192,0.015
+04_Courtyard_Garden.jpg,862.90,2560,1440,192,0.015
+05_Aerial_SE.jpg,823.06,2560,1440,192,0.015
+06_Interior_Loft.jpg,4122.09,2560,1440,192,0.015
+07_West_Facade.jpg,3142.05,2560,1440,192,0.015
+08_Kitchen_Interior.jpg,2236.25,2560,1440,192,0.015
+09_North_Flue_Detail.jpg,1780.42,2560,1440,192,0.015
+01_Hero_SSE_NoGarden.jpg,704.24,2560,1440,192,0.015

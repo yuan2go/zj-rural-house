@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZJ_3.7 · 浙东乡居</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e6de;color:#203431;font:14px system-ui,"Microsoft Yahei",sans-serif;display:flex;height:100dvh}aside{width:268px;padding:26px 21px;background:#fbfaf5;overflow:auto;flex-shrink:0}h1{font-size:24px;margin:7px 0}small{color:#886545;letter-spacing:2px;font-weight:600}p{font-size:12px;line-height:1.8;color:#687a77}button{cursor:pointer;background:none;border:1px solid #d8d9ce;border-radius:7px;padding:10px;color:inherit;font:inherit}nav button{display:block;width:100%;text-align:left;margin:6px 0;border-color:transparent}button:hover{background:#eeeae0}button.on,#save{background:#224b44;color:white}label{display:block;margin:14px 0}hr{border:0;border-top:1px solid #dbdad3;margin:18px 0}input{accent-color:#276353;vertical-align:middle}input[type=range]{width:100%}main{min-width:0;flex:1;display:grid;place-items:center;position:relative}canvas{touch-action:none;display:block;max-width:100%;max-height:100%;cursor:grab}#clock{float:right}#msg{position:absolute;bottom:10px;left:15px;color:white;background:#172820ab;padding:6px 12px;border-radius:6px;font-size:12px} @media(max-width:760px){body{flex-direction:column-reverse}aside{width:100%;height:41vh;padding:12px}main{height:59vh}nav{display:grid;grid-template-columns:1fr 1fr}h1{font-size:17px}p{margin:3px}}
+</style>
+<aside><small>ZJ_3.7　 /　 01 — 07</small><h1>东院 · 西添东炒</h1><p>五层主楼　双层副楼　12 × 10 m</p><nav></nav><button id="kitchen">餐厨内景 · 向北</button><button id="flue">运柴桥 · 烟管转折</button><hr>
+<label>太阳时刻 <b id="clock">08:30</b></label><input id="sun" type="range" min="8.5" max="18.5" step=".25" value="8.5">
+<label><input type="checkbox" id="dorm" checked> 三角老虎窗 · 外观选项</label>
+<label><input type="checkbox" id="garden" checked> 东侧菜园 · 临时示意</label>
+<label><input type="checkbox" id="section"> 东西剖切 · 保留北部</label><input id="cut" type="range" min="-1000" max="10000" value="3200" hidden>
+<label><input id="white" type="checkbox"> 建筑白模与线框</label>
+<button id="save">导出高清 PNG</button> <button id="reset">机位复位</button>
+<p>拖动旋转 · 右键平移 · 滚轮缩放<br>关闭老虎窗可核对 CAD 坡顶形态。<br>太阳时刻为光照示意。</p></aside>
+<main><div id="msg">载入毫米模型…</div></main>
+<script src="three.min.js"></script><script src="snapshot.js"></script><script src="build_scene.js"></script><script src="app.js"></script></html>

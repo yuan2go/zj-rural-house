@@ -39,3 +39,4 @@ __pycache__/
 *.blend[0-9]*
 *.exr
 *.zip
+/ZJ_*/

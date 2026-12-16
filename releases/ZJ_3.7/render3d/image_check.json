@@ -1,0 +1,163 @@
+{
+ "output/preview/Cam1_Hero_SSE_RGB.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/preview/Cam1_Hero_SSE_Wire.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/blender/Cam1_Hero_SSE_Beauty.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGB"
+ ],
+ "output/preview/Cam2_Front_South_RGB.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/preview/Cam2_Front_South_Wire.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/blender/Cam2_Front_South_Beauty.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGB"
+ ],
+ "output/preview/Cam3_Rear_NE_Bridge_RGB.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/preview/Cam3_Rear_NE_Bridge_Wire.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/blender/Cam3_Rear_NE_Bridge_Beauty.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGB"
+ ],
+ "output/preview/Cam4_Courtyard_Link_RGB.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/preview/Cam4_Courtyard_Link_Wire.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/blender/Cam4_Courtyard_Link_Beauty.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGB"
+ ],
+ "output/preview/Cam5_Aerial_SE_RGB.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/preview/Cam5_Aerial_SE_Wire.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/blender/Cam5_Aerial_SE_Beauty.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGB"
+ ],
+ "output/preview/Cam6_Interior_Loft_RGB.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/preview/Cam6_Interior_Loft_Wire.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/blender/Cam6_Interior_Loft_Beauty.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGB"
+ ],
+ "output/preview/Cam7_West_Facade_RGB.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/preview/Cam7_West_Facade_Wire.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/blender/Cam7_West_Facade_Beauty.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGB"
+ ],
+ "output/preview/kitchen.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ],
+ "output/preview/flue.png": [
+  [
+   2048,
+   1536
+  ],
+  "RGBA"
+ ]
+}
