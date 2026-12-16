@@ -4,6 +4,8 @@ from tempfile import TemporaryDirectory
 from copy import deepcopy
 from contextlib import redirect_stdout
 from io import StringIO
+import csv
+from boq import quantities, schedule
 import verify_plan as v
 
 with TemporaryDirectory() as d:
@@ -51,3 +53,41 @@ with TemporaryDirectory() as d:
         "2F 通路",
     )
     run(lambda s: s["smoke"]["route"][0].__setitem__(2, 4720), "桥上保守净空")
+
+    rows = quantities(v.world)
+    totals = {r[1]: float(r[5]) for r in rows if r[0] == "汇总"}
+    assert totals["总建筑面积（估算）"] == 392
+    assert totals["露台防水"] == 68 and totals["阳台防水"] == 8
+    assert sum(r[4] for r in rows if r[0] == "洞口") == 57
+    assert sum(r[4] for r in rows if r[1] == "西晒窗") == 6
+    bad = deepcopy(v.world)
+    bad["openings"][0]["end"] = bad["openings"][0]["start"]
+    try:
+        quantities(bad)
+    except ValueError:
+        print("detected zero-width opening")
+    else:
+        raise AssertionError("zero width accepted")
+
+    path = v.Path(d) / "schedule.csv"
+    schedule(v.world, path)
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        header, *records = csv.reader(f)
+    records[0][-2:] = ["123", "保留,报价"]
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f).writerows([header, *reversed(records)])
+    changed = deepcopy(v.world)
+    changed["openings"][0]["top"] += 10
+    schedule(changed, path)
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        first = list(csv.reader(f))[1]
+    assert first[-3:] == ["0.561", "123", "保留,报价"]
+    before = path.read_bytes()
+    changed["openings"].pop()
+    try:
+        schedule(changed, path)
+    except ValueError:
+        assert path.read_bytes() == before
+        print("detected unmatched purchase rows")
+    else:
+        raise AssertionError("purchase row silently lost")

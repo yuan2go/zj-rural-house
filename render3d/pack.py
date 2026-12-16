@@ -4,10 +4,11 @@ from PIL import Image
 
 os.chdir(Path(__file__).parent)
 w = Path("web_viewer")
+version = json.loads(Path("../spec.json").read_bytes())["version"]
 (w / "snapshot.js").write_text(
     "window.snapshot=" + Path("../spec.json").read_text() + ";"
 )
-src = (w / "index.html").read_text()
+src = (w / "index.html").read_text().replace("BUILD_ID", version)
 for f in ["three.min.js", "snapshot.js", "build_scene.js", "app.js"]:
     src = src.replace(
         '<script src="' + f + '"></script>',
@@ -15,7 +16,7 @@ for f in ["three.min.js", "snapshot.js", "build_scene.js", "app.js"]:
         + (w / f).read_text().replace("</script>", r"<\/script>")
         + "</script>",
     )
-Path("ZJ_3.7_3D.html").write_text(src)
+Path(f"{version}_3D.html").write_text(src)
 if "--viewer-only" in __import__("sys").argv:
     raise SystemExit(0)
 cams = json.load(open("cameras.json"))

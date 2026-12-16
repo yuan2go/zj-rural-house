@@ -1,8 +1,8 @@
 // Survey coordinates +X east +Y north +Z up. All distances in mm.
 // Mesh batches shared between WebGL and Blender, no second architectural model.
 function build(s, dormer = true, garden = true) {
-  if (s.annex_side !== "right" || s.version !== "ZJ_3.7")
-    throw Error("Expected ZJ_3.7 east");
+  if (s.annex_side !== "right" || !Boolean(s.version))
+    throw Error("Expected version and east annex");
   let {
     levels: L,
     floors: F,

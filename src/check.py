@@ -1,7 +1,7 @@
 from verify_plan import *
 from playwright.sync_api import sync_playwright
 from PIL import Image
-import fitz
+import pymupdf as fitz
 
 if verify():
     raise SystemExit(1)
@@ -13,7 +13,11 @@ with sync_playwright() as pw:
         path = d if d != root else root / "output"
         doc = fitz.open(path / (version + ".pdf"))
         assert len(doc) == 10
-        pg = b.new_page()
+        for page in doc:
+            glyphs = [glyph for span in page.get_texttrace() for glyph in span["chars"]
+                      if 0x4E00 <= glyph[0] <= 0x9FFF]
+            assert glyphs and all(glyph[1] != 0 for glyph in glyphs), page.number
+        pg = b.new_page(offline=True)
         pg.goto((d / (version + ".html")).as_uri())
         for k in range(10):
             pg.select_option("select", index=k)

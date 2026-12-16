@@ -1,0 +1,36 @@
+name: House OS checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install drawing and browser dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcairo2 fonts-noto-cjk
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - run: python project.py verify
+      - run: python project.py boq
+      - run: python project.py check
+      - run: python project.py baseline
+      - run: python project.py pages
+      - name: Check generated tables are current
+        run: git diff --exit-code -- procurement/boq.csv procurement/boq_summary.md engineering/window-door-schedule.csv

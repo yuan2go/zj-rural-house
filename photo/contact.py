@@ -1,4 +1,5 @@
 from pathlib import Path
+from project_paths import version
 import json, subprocess
 
 P = Path(__file__).resolve().parent
@@ -36,7 +37,7 @@ args = [
     "36",
     "-annotate",
     "+3200+97",
-    "ZJ_3.7     •     CYCLES     /     01–09",
+    f"{version}     •     CYCLES     /     01–09",
 ]
 for i, n in enumerate([0, 1, 9, 2, 8, 6, 4, 3, 5, 7]):
     w = 2560 if not i else 1264
@@ -76,5 +77,5 @@ for j, t in enumerate(
         f"+1450+{3580 + j * 98}",
         t,
     ]
-args += ["-quality", "95", "ZJ_3.7_Photo_Views.jpg"]
+args += ["-quality", "95", f"{version}_Photo_Views.jpg"]
 subprocess.run(args, check=True)

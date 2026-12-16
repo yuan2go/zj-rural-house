@@ -1,6 +1,7 @@
 """K2-N enlarged plan and flue projection. Reads the plotted second floor and model."""
 
 from pathlib import Path
+from drawing_fonts import cairo_input
 import json, math, cairosvg
 from shapely.geometry import box
 from shapely.ops import nearest_points
@@ -31,7 +32,7 @@ def line(x, y, u, b, w=2, c=teal):
 
 
 t(55, 67, "二层餐厨   /   柴堆转角与北墙烟道", 39)
-t(1310, 65, "ZJ_3.7     ·     K2–N", 26, teal)
+t(1310, 65, f"{s['version']}     ·     K2–N", 26, teal)
 line(55, 97, 1595, 97)
 a.append(
     '<svg x="55" y="132" width="842" height="1120" viewBox="7600 -10800 4510 6000">'
@@ -97,4 +98,4 @@ t(942, 1131, "立管沿主楼北墙升至 +15400，支架间距 1500 mm。")
 t(942, 1230, "方案核对图   /   单位 mm   /   不供直接施工", 19, rust)
 v = "".join(a) + "</svg>"
 (p / "K2N_Detail.svg").write_text(v)
-cairosvg.svg2png(bytestring=v.encode(), write_to=str(p / "K2N_Detail.png"), scale=1.5)
+cairosvg.svg2png(bytestring=cairo_input(v), write_to=str(p / "K2N_Detail.png"), scale=1.5)

@@ -4,7 +4,7 @@ import hashlib, json, subprocess, os
 from pathlib import Path
 
 P = Path(__file__).resolve().parent
-root = P.parent / "ZJ_3.7"
+from project_paths import root
 s = json.loads((root / "spec.json").read_text())
 a = json.loads(Path(os.getenv("PHOTO_AUDIT", P / "raw/audit.json")).read_text())
 old = json.loads((root / "render3d/geometry_check.json").read_text())

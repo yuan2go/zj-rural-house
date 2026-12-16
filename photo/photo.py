@@ -6,7 +6,8 @@ from random import uniform as u, choice as pick
 
 random.seed(370)
 P = Path(__file__).resolve().parent
-root = P.parent / "ZJ_3.7"
+sys.path.insert(0, str(P))
+from project_paths import root
 spec = root / "spec.json"
 s = json.loads(spec.read_text())
 scene = json.loads(

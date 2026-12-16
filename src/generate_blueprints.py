@@ -1,5 +1,7 @@
+from drawing_fonts import cairo_input
 from generate_dxf import *
-import cairosvg, fitz, io
+import cairosvg, io
+import pymupdf as fitz
 from PIL import Image
 from html import escape
 
@@ -38,7 +40,7 @@ for j, n in enumerate(names):
         v.replace("<svg ", '<svg width="420mm" height="297mm" ', 1)
     )
     pdf = cairosvg.svg2pdf(
-        bytestring=v.encode(),
+        bytestring=cairo_input(v),
         output_width=420 * 96 / 25.4,
         output_height=297 * 96 / 25.4,
     )

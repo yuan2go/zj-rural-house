@@ -3,6 +3,7 @@ import os, json
 from playwright.sync_api import sync_playwright
 
 os.chdir(Path(__file__).parent)
+version = json.loads(Path("../spec.json").read_bytes())["version"]
 with sync_playwright() as pw:
     b = pw.chromium.launch(
         executable_path=os.getenv("CHROME") or None,
@@ -16,7 +17,7 @@ with sync_playwright() as pw:
     )
     p = b.new_page(viewport={"width": 800, "height": 570}, offline=True)
     p.on("pageerror", lambda e: print(e))
-    p.goto(Path("ZJ_3.7_3D.html").resolve().as_uri())
+    p.goto(Path(f"{version}_3D.html").resolve().as_uri())
     p.wait_for_function("window.ready===true", timeout=120000, polling=500)
     assert p.evaluate("window.snapshot") == json.load(open("../spec.json"))
     assert p.locator("nav button").count() == 7

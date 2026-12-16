@@ -1,6 +1,8 @@
-ezdxf
-shapely
-cairosvg
-pymupdf
-pillow
-playwright
+# CI: Ubuntu / CPython 3.12
+ezdxf==1.4.5
+shapely==2.2.0
+cairosvg==2.9.1
+pymupdf==2.2
+pillow==13.0.0
+playwright==1.66.0
+numpy==2.5.5

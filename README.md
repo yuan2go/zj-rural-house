@@ -1,10 +1,29 @@
-# 浙东乡居 · ZJ_3.7
+# House OS · 浙东乡居 ZJ_3.7
 
-一座五层主楼、两层东副楼和一处阳光小院。用同一份毫米坐标生成平立剖、CAD、离线看房器和 Blender 场景。
+**[在线看房 · GitHub Pages](https://yuan2go.github.io/zj-rural-house/)**　[3D 漫游](https://yuan2go.github.io/zj-rural-house/ZJ_3.7_3D.html) · [2D 测距](https://yuan2go.github.io/zj-rural-house/ZJ_3.7.html) · [工程量摘要](procurement/boq_summary.md) · [结构交底](engineering/structural-handoff.md)
+
+五层主楼、两层东副楼和一处阳光小院。从同一份毫米坐标生成平立剖、CAD、离线看房器、共享网格与比价工程量。在线入口在首次 Pages 部署成功后生效。
+
+**当前处于方案深化阶段。** 先确认乡镇能否批准五层、屋脊 15.1 m、烟帽 15.4 m 和南挑 1 m，再由专业单位复核。约 392㎡ 采用阳台半计的方案口径。柱网仍在试排，平台梁底待实测，北沟最终接驳未定，禁止向东侧借地排水。禁止按效果图、程序通过记录或报价表直接施工。
 
 [查看 10 张 A3 图纸](releases/ZJ_3.7/drawings/ZJ_3.7.pdf) · [摄影图册](releases/ZJ_3.7/photo/ZJ37_Album.pdf) · [厨房与烟道详图](releases/ZJ_3.7/drawings/K2N_Detail.png) · [设计依据与待核项](docs/design.md)
 
 ![南偏东视角，左为主楼，右为小院和东副楼](releases/ZJ_3.7/photo/images/01_Hero_SSE.jpg)
+
+## 全周期工作台
+
+|阶段|工作入口|进入下一步前确认|
+|---|---|---|
+|报建与决策|[四份 ADR](decisions/README.md) · [报建四至](research/01-permits-and-site.md)|批准指标、权界、邻里与高差|
+|动工前研究|[八项专题状态](research/README.md)|勘察、专项节点、合同和保险记录|
+|专业交底|[五条结构红线](engineering/structural-handoff.md) · [机电点位](engineering/mep-points-schedule.csv) · [门窗深化](engineering/window-door-schedule.csv) · [封样板](engineering/exterior-finish-board.md)|签章图、孔洞与专业会签|
+|造价采购|[BOQ](procurement/boq.csv) · [预算](procurement/budget.csv) · [比价](procurement/vendors.md) · [增减项](procurement/change-orders.csv)|统一量价口径，书面签证|
+|施工验收|[排期](construction/schedule.md) · [六份检查表](construction/checklists) · [施工日志](construction/site-log/README.md)|隐蔽记录、偏差与复检|
+|竣工运维|[蓝图回填](engineering/as-built-blueprints/README.md) · [暗管](maintenance/as-built-pipes-wires.md) · [质保](maintenance/equipment-warranty.csv) · [维护日历](maintenance/periodic-tasks.md)|实测竣工图、移交与复查日期|
+
+运行 `python project.py boq` 刷新 BOQ 和门窗几何。由同一个 openings.csv 导出器生成几何列，原备注列名为“图纸备注”。采购列按序号匹配，输出恢复图纸顺序，估算面积随尺寸重算。遇到行数、身份或列结构冲突先人工核对映射。价格空白代表未报价。金额、现场进度与质保台账由人维护。
+
+**隐私**　证照、合同、真实姓名电话、地址和现场影像只放仓库根目录 `private/`。表格及交底只用角色、代号和脱敏结论。不要强制添加忽略文件。公开门户仅复制冻结图纸、看房器、指定图像与脱敏结构交底。
 
 ## 直接看图
 
@@ -50,9 +69,19 @@ python project.py baseline
 | 命令 | 用途 |
 |---|---|
 | `python project.py verify` | 几何、故障注入、Node 网格与门窗一致性 |
-| `python project.py build` | 先 verify，再生成 10 张图、详图、PDF 和两个单文件 HTML |
+| `python project.py boq` | 按参数提取面积、洞口、防水、屋面、立面、栏杆和烟道，同步门窗深化表 |
+| `python project.py build` | 先 verify，再生成 10 张 A3、DXF、详图、PDF、两个单文件 HTML 及 BOQ |
 | `python project.py check` | 先 build，再用浏览器检查排版、离线三维与开关 |
 | `python project.py baseline` | 复核当前源与封板的 SHA-256、门窗记录、摄影网格及封板文件完整性。设计变更后预期会报告差异 |
+| `python project.py pages` | 校验封板，按白名单生成 build/pages/index.html 并检查链接，无需重渲 |
+| `python project.py release-pack` | 按完整清单核对帧包与核心原件，生成 dist/ZJ_3.7-complete.zip |
+
+## 发布与恢复
+
+1. [Pages 设置](https://github.com/yuan2go/zj-rural-house/settings/pages) 的 Build and deployment → Source 选 **GitHub Actions**。推送 main 自动部署，也可在 Actions 手动运行 House OS Pages。站点只发布 build/pages/。CI 在 push、拉取请求与手动触发时另跑五项验收。
+2. [GitHub Releases](https://github.com/yuan2go/zj-rural-house/releases) 创建或编辑 **v3.7**，上传 `dist/ZJ_3.7-render3d-frames.zip`（23 张过程 PNG），按需附完整包。新克隆需先将原帧包下载到 dist/ 再运行 release-pack。两份 ZIP 均不入库。
+
+核心 SHA256SUMS 校验仓库中 59 个保留文件，SHA256SUMS.full 对应原始 82 项。完整包解压至独立空目录后可在该目录运行 `sha256sum -c SHA256SUMS`。不向冻结目录解压。瘦身针对当前文件树，保留 Git 历史。
 
 ## 工程目录与迭代
 
@@ -82,3 +111,7 @@ python src/deliver.py
 ```
 
 如需下载完整工程，在 GitHub 选择 Code → Download ZIP。源码、离线页面和封板图纸都随仓库提供。
+
+## 许可
+
+[代码采用 MIT](LICENSE)。建筑方案、图纸、模型与原创视觉成果保留所有权利，仅供学习交流，未经许可不得商业转售。Three.js 沿用其 MIT 许可。

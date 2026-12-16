@@ -6,11 +6,12 @@ import json, sys, csv
 root = Path(__file__).resolve().parents[1]
 s = json.loads((root / "spec.json").read_text())
 from coords import local
+from opening_table import write_openings
 
 world = s
 right = True
 s = local(world)
-version = "ZJ_3.7"
+version = world["version"]
 out = root / version
 F = s["floors"]
 O = s["openings"]
@@ -54,7 +55,7 @@ def verify():
         not any(k in str(s) for k in ["电梯", "elevator", "预留井"])
         and not any(k in str(F[-1]) for k in ["卫", "厕"]),
     )
-    test("版本", world["version"] == version)
+    test("版本", bool(version) and world["version"] == version)
     test(
         "双桥",
         world["bridges"] == [[4800, 10000, 7200, 11500], [8100, 10000, 9100, 11500]],
@@ -836,12 +837,13 @@ def verify():
         )
         >= 850,
     )
+    write_openings(out / "openings.csv", world["openings"])
     (out / "openings.json").write_bytes(
         json.dumps(
             world["openings"], ensure_ascii=False, separators=(",", ":")
         ).encode()
     )
-    with open(out / "areas.csv", "w", encoding="utf-8-sig") as fp:
+    with open(out / "areas.csv", "w", encoding="utf-8-sig", newline="") as fp:
         csv.writer(fp).writerows([["楼层", "分区", "控制㎡", "扣墙柱井㎡"]] + rows)
     (out / "report.json").write_text(
         json.dumps(

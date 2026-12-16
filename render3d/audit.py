@@ -26,7 +26,7 @@ o = s["openings"]
 
 
 def write(name, data):
-    (root / name).write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    (root / name).write_bytes(json.dumps(data, ensure_ascii=False, indent=2).encode("utf8"))
 
 
 checks = {}
@@ -127,7 +127,7 @@ def verts(key):
     return mesh[key]["v"]
 
 
-test("工程版本", s["version"] == "ZJ_3.7")
+test("工程版本", bool(s["version"]) and root.parent.name == s["version"])
 test(
     "西侧无邻宅及盖板",
     not any("neighbor" in k for k in mesh) and [-9000, 0, -148] in verts("site.grass"),
@@ -257,7 +257,7 @@ test("刚性支架", len(verts("flue.metal")) == 6 * (8 + 64))
 test(
     "57洞口逐字节",
     json.dumps(a["openings"], ensure_ascii=False, separators=(",", ":")).encode()
-    == (root.parent / "ZJ_3.7/openings.json").read_bytes(),
+    == (root.parent / s["version"] / "openings.json").read_bytes(),
 )
 prompts = {}
 for (n, eye, target, lens), lock in zip(
@@ -276,7 +276,7 @@ for (n, eye, target, lens), lock in zip(
         eye_mm=eye,
         target_mm=target,
         lens_mm=lens,
-        positive="ZJ_3.7 东副楼。保持输入相机、裁切、遮挡、轮廓及所有窗框位置。"
+        positive=f"{s['version']} 东副楼。保持输入相机、裁切、遮挡、轮廓及所有窗框位置。"
         + lock
         + "仅润色毛竹、石材纹理、暖米白真石漆、原木与清晨光影；如提供 refs/style_ref.jpg，仅作材质色彩参考。",
         negative="加层，移窗，扭曲透视，镜像，机房，多余阁楼，新增坡顶，人物文字，移位，改变尺度",

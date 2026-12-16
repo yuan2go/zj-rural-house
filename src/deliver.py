@@ -1,6 +1,6 @@
 """Assemble unmodified camera outputs, cross-check revision and export a sheet index."""
 
-import csv, hashlib, json, subprocess
+import hashlib, json, subprocess
 from pathlib import Path
 import os
 
@@ -15,42 +15,10 @@ assert (
 )
 report = json.load(open(out / "report.json"))
 assert not report["failed"] and all(audit["checks"].values())
-with (out / "openings.csv").open("w", encoding="utf-8-sig", newline="") as f:
-    w = csv.writer(f)
-    w.writerow(
-        [
-            "序号",
-            "楼层",
-            "朝向或内墙",
-            "类型",
-            "墙线",
-            "起点",
-            "终点",
-            "洞宽",
-            "底标高",
-            "顶标高",
-            "洞高",
-            "备注",
-        ]
-    )
-    for n, q in enumerate(s["openings"], 1):
-        assert audit["audit"]["openings"].count(q) == 1
-        w.writerow(
-            [
-                n,
-                str(q["f"]) + "F",
-                q["face"],
-                q["type"],
-                q["line"],
-                q["start"],
-                q["end"],
-                q["end"] - q["start"],
-                q["bottom"],
-                q["top"],
-                q["top"] - q["bottom"],
-                "半层平台上 900" if q.get("stair") else q.get("glass", ""),
-            ]
-        )
+from opening_table import write_openings
+
+assert all(audit["audit"]["openings"].count(q) == 1 for q in s["openings"])
+write_openings(out / "openings.csv", s["openings"])
 im = sorted((r / "output/blender").glob("*_Beauty.png"))
 assert len(im) == 7
 args = [

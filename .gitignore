@@ -40,3 +40,7 @@ __pycache__/
 *.exr
 *.zip
 /ZJ_*/
+
+# Local records, plans and identifying material
+/private/
+private/

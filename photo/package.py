@@ -1,5 +1,6 @@
 import json, os, subprocess, sys, time, zipfile, hashlib, shutil
 from pathlib import Path
+from project_paths import version
 from PIL import Image
 
 os.chdir(Path(__file__).resolve().parent)
@@ -56,25 +57,26 @@ Path("timings.csv").write_text(
     "name,seconds,width,height,max_samples,adaptive_threshold\n"
     + "".join(f"{p.name},{times[p.stem][1]:.2f},2560,1440,192,0.015\n" for p in files)
 )
-with zipfile.ZipFile("ZJ_3.7_Photo.zip", "w", zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(f"{version}_Photo.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for p in files + list(
         map(
             Path,
             [
-                "ZJ_3.7_Photo_Views.jpg",
+                f"{version}_Photo_Views.jpg",
                 "audit.json",
                 "timings.csv",
                 "photo.py",
                 "finish.py",
                 "hillside.py",
                 "verify.py",
+                "project_paths.py",
                 "contact.py",
                 "package.py",
                 "README.md",
             ],
         )
     ):
-        z.write(p, "ZJ_3.7_Photo/" + str(p))
-with zipfile.ZipFile("ZJ_3.7_Photo.zip") as z:
+        z.write(p, f"{version}_Photo/" + str(p))
+with zipfile.ZipFile(f"{version}_Photo.zip") as z:
     assert not z.testzip()
 print(a["seconds"], a["elapsed_seconds"])
